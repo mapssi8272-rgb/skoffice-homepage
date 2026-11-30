@@ -17,3 +17,6 @@
 !.github/
 !.github/workflows/
 !.github/workflows/blog.yml
+# 설치후기 게시판으로 옮길 블로그 사진 (옮긴 뒤 지워도 됨)
+!review-images/
+!review-images/*.jpg
