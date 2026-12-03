@@ -6,6 +6,12 @@ window.BLOG_POSTS = {
   },
   "posts": [
     {
+      "title": "평택 컴퓨터 임대 복합기 렌탈 설치하고 왔습니다.",
+      "date": "2026.12.03",
+      "link": "https://blog.naver.com/mapssi8274/224502765785",
+      "image": "images/blog/224502765785.jpg"
+    },
+    {
       "title": "천안 풍세 컴퓨터 설치하고 왔어요, 부품 조립부터 사무실 자리 세팅까지",
       "date": "2026.11.25",
       "link": "https://blog.naver.com/mapssi8274/224491192473",
@@ -34,12 +40,6 @@ window.BLOG_POSTS = {
       "date": "2026.11.11",
       "link": "https://blog.naver.com/mapssi8274/224473264478",
       "image": "images/blog/224473264478.jpg"
-    },
-    {
-      "title": "평택 컴퓨터 렌탈 전문 서경오피스",
-      "date": "2026.11.10",
-      "link": "https://blog.naver.com/mapssi8274/224471870023",
-      "image": "images/blog/224471870023.jpg"
     }
   ]
 };
