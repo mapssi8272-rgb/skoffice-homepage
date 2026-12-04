@@ -4,6 +4,7 @@
 //
 // 만드는 것
 //   - blog-posts.js        : 최근 글 목록 (제목, 날짜, 글 주소, 사진 경로)
+//   - blog-install.js      : "설치후기" 카테고리 글만 최근 10개 — skoffice.kr 첫 화면 「제품이 설치 된 곳들」 칸이 읽는다
 //   - images/blog/*.jpg    : 글마다 대표 사진 한 장 (네이버 사진은 다른 사이트에서 바로 띄우면 막히는 일이 있어 내려받아 둔다)
 // 목록이 바뀌지 않았으면 파일을 건드리지 않는다.
 // Node.js 18 이상이면 따로 설치할 것 없이 돌아간다.
@@ -15,9 +16,12 @@ import { fileURLToPath } from 'node:url';
 
 const BLOG_ID = 'mapssi8274';
 const COUNT = 6;
+const INSTALL_CATEGORY = '설치후기';
+const INSTALL_COUNT = 10;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_JS = path.join(ROOT, 'blog-posts.js');
+const OUT_INSTALL = path.join(ROOT, 'blog-install.js');
 const IMG_DIR = path.join(ROOT, 'images', 'blog');
 const RSS_URL = `https://rss.blog.naver.com/${BLOG_ID}.xml`;
 const UA = 'Mozilla/5.0 (compatible; skoffice-homepage-blog-fetch)';
@@ -69,46 +73,59 @@ async function downloadImage(url, file) {
 async function main() {
   const xml = await fetchText(RSS_URL);
   const blogTitle = decodeEntities(tag(xml.split('<item>')[0], 'title'));
-  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, COUNT).map((m) => m[1]);
-  if (items.length === 0) throw new Error('블로그 글을 하나도 찾지 못했습니다. 블로그가 공개 상태인지 확인하세요.');
+  const all = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+  if (all.length === 0) throw new Error('블로그 글을 하나도 찾지 못했습니다. 블로그가 공개 상태인지 확인하세요.');
 
   await mkdir(IMG_DIR, { recursive: true });
-  const posts = [];
-  for (const it of items) {
+  const cache = new Map(); // logNo → 글 (사진은 한 번만 받는다)
+  async function toPost(it) {
     const guid = tag(it, 'guid') || tag(it, 'link');
     const logNo = (guid.match(/(\d{6,})/) || [])[1];
-    if (!logNo) continue;
+    if (!logNo) return null;
+    if (cache.has(logNo)) return cache.get(logNo);
     const link = `https://blog.naver.com/${BLOG_ID}/${logNo}`;
     const title = decodeEntities(tag(it, 'title')).replace(/\s+/g, ' ');
     const date = kstDate(tag(it, 'pubDate'));
     const imgSrc = (tag(it, 'description').match(/<img[^>]+src="([^"]+)"/) || [])[1];
-
     let image = null;
     const file = path.join(IMG_DIR, `${logNo}.jpg`);
     if (existsSync(file)) image = `images/blog/${logNo}.jpg`;
     else if (imgSrc && (await downloadImage(decodeEntities(imgSrc), file))) image = `images/blog/${logNo}.jpg`;
-
-    posts.push({ title, date, link, image });
+    const post = { title, date, link, image };
+    cache.set(logNo, post);
+    return post;
   }
 
-  // 목록에서 빠진 글의 사진은 지운다
-  const keep = new Set(posts.filter((p) => p.image).map((p) => path.basename(p.image)));
+  // 1) 최근 글 (블로그 소식용)
+  const posts = [];
+  for (const it of all.slice(0, COUNT)) { const p = await toPost(it); if (p) posts.push(p); }
+  // 2) "설치후기" 카테고리 글만 (skoffice.kr 「제품이 설치 된 곳들」용)
+  const install = [];
+  for (const it of all) {
+    if (install.length >= INSTALL_COUNT) break;
+    if (decodeEntities(tag(it, 'category')).trim() !== INSTALL_CATEGORY) continue;
+    const p = await toPost(it); if (p) install.push(p);
+  }
+
+  // 두 목록 어디에도 없는 글의 사진은 지운다
+  const keep = new Set([...posts, ...install].filter((p) => p.image).map((p) => path.basename(p.image)));
   for (const f of await readdir(IMG_DIR)) {
     if (!keep.has(f)) await unlink(path.join(IMG_DIR, f));
   }
 
-  const data = { blog: { title: blogTitle, url: `https://blog.naver.com/${BLOG_ID}` }, posts };
-  const js =
-    '// 이 파일은 scripts/fetch-blog.mjs 가 자동으로 만듭니다. 직접 고치지 마세요.\n' +
-    `window.BLOG_POSTS = ${JSON.stringify(data, null, 2)};\n`;
-  const old = existsSync(OUT_JS) ? await readFile(OUT_JS, 'utf8') : '';
-  if (old === js) {
-    console.log(`바뀐 것 없음 (글 ${posts.length}개)`);
-  } else {
-    await writeFile(OUT_JS, js, 'utf8');
-    console.log(`blog-posts.js 를 새로 만들었습니다 (글 ${posts.length}개)`);
+  const blog = { title: blogTitle, url: `https://blog.naver.com/${BLOG_ID}` };
+  const head = '// 이 파일은 scripts/fetch-blog.mjs 가 자동으로 만듭니다. 직접 고치지 마세요.\n';
+  const outputs = [
+    [OUT_JS, `${head}window.BLOG_POSTS = ${JSON.stringify({ blog, posts }, null, 2)};\n`, `글 ${posts.length}개`],
+    [OUT_INSTALL, `${head}window.BLOG_INSTALL = ${JSON.stringify({ blog, category: INSTALL_CATEGORY, posts: install }, null, 2)};\n`, `설치후기 ${install.length}개`],
+  ];
+  for (const [file, js, what] of outputs) {
+    const old = existsSync(file) ? await readFile(file, 'utf8') : '';
+    if (old === js) console.log(`${path.basename(file)}: 바뀐 것 없음 (${what})`);
+    else { await writeFile(file, js, 'utf8'); console.log(`${path.basename(file)} 를 새로 만들었습니다 (${what})`); }
   }
-  for (const p of posts) console.log(`  ${p.date}  ${p.image ? '사진O' : '사진X'}  ${p.title}`);
+  for (const p of posts) console.log(`  [최근] ${p.date}  ${p.image ? '사진O' : '사진X'}  ${p.title}`);
+  for (const p of install) console.log(`  [설치후기] ${p.date}  ${p.image ? '사진O' : '사진X'}  ${p.title}`);
 }
 
 main().catch((e) => {

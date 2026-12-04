@@ -1,4 +1,5 @@
 # 네이버 블로그 새 글을 하루 3번 가져와 홈페이지 "블로그 소식" 칸을 새로 고친다.
+# "설치후기" 카테고리 글은 blog-install.js 로 따로 만들어, skoffice.kr 「제품이 설치 된 곳들」 칸이 읽는다.
 # GitHub 시간은 한국 시간보다 9시간 느린 UTC 기준이다.
 #   한국 08:00 = UTC 23:00 (전날)
 #   한국 13:00 = UTC 04:00
@@ -37,7 +38,7 @@ jobs:
       - name: 바뀐 것이 있으면 올리기
         id: commit
         run: |
-          git add blog-posts.js images/blog
+          git add blog-posts.js blog-install.js images/blog
           if git diff --cached --quiet; then
             echo "새 글 없음"
             echo "changed=false" >> "$GITHUB_OUTPUT"

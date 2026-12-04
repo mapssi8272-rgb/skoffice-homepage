@@ -1,0 +1,70 @@
+// 이 파일은 scripts/fetch-blog.mjs 가 자동으로 만듭니다. 직접 고치지 마세요.
+window.BLOG_INSTALL = {
+  "blog": {
+    "title": "박대표가 간다!!!",
+    "url": "https://blog.naver.com/mapssi8274"
+  },
+  "category": "설치후기",
+  "posts": [
+    {
+      "title": "평택 컴퓨터 임대 복합기 렌탈 설치하고 왔습니다.",
+      "date": "2026.12.03",
+      "link": "https://blog.naver.com/mapssi8274/224502765785",
+      "image": "images/blog/224502765785.jpg"
+    },
+    {
+      "title": "천안 풍세 컴퓨터 설치하고 왔어요, 부품 조립부터 사무실 자리 세팅까지",
+      "date": "2026.11.25",
+      "link": "https://blog.naver.com/mapssi8274/224491192473",
+      "image": "images/blog/224491192473.jpg"
+    },
+    {
+      "title": "안성 복합기 렌 탈 건 현장 업무에 맞춘 복합기 IMC3010",
+      "date": "2026.11.23",
+      "link": "https://blog.naver.com/mapssi8274/224487998576",
+      "image": "images/blog/224487998576.jpg"
+    },
+    {
+      "title": "안성 건설현장 사무실에 복합기 임대 설치하고 컴퓨터 렌탈 연결까지 확인했어요",
+      "date": "2026.11.13",
+      "link": "https://blog.naver.com/mapssi8274/224475809495",
+      "image": "images/blog/224475809495.jpg"
+    },
+    {
+      "title": "진천 복합기 렌탈 교회와 사무실에 꼭 필요한 선택 아싸렌탈",
+      "date": "2026.11.12",
+      "link": "https://blog.naver.com/mapssi8274/224474305487",
+      "image": "images/blog/224474305487.jpg"
+    },
+    {
+      "title": "천안 복합기 임대 설치하고 노트북까지 세팅 아싸렌탈",
+      "date": "2026.11.11",
+      "link": "https://blog.naver.com/mapssi8274/224473264478",
+      "image": "images/blog/224473264478.jpg"
+    },
+    {
+      "title": "평택 컴퓨터 렌탈 전문 서경오피스",
+      "date": "2026.11.10",
+      "link": "https://blog.naver.com/mapssi8274/224471870023",
+      "image": "images/blog/224471870023.jpg"
+    },
+    {
+      "title": "아산 복합기 임대 설치, 물류 작업장 사무실에 새 복합기 놓고 왔어요",
+      "date": "2026.11.03",
+      "link": "https://blog.naver.com/mapssi8274/224463448172",
+      "image": "images/blog/224463448172.jpg"
+    },
+    {
+      "title": "평택 컴퓨터 임대 구매보다 현명한 선택이 필요할 때",
+      "date": "2026.11.02",
+      "link": "https://blog.naver.com/mapssi8274/224462181387",
+      "image": "images/blog/224462181387.jpg"
+    },
+    {
+      "title": "아산 복합기 렌탈 병원에 추천하는 리코 IM 3000",
+      "date": "2026.10.30",
+      "link": "https://blog.naver.com/mapssi8274/224458660284",
+      "image": "images/blog/224458660284.jpg"
+    }
+  ]
+};
