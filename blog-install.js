@@ -7,6 +7,12 @@ window.BLOG_INSTALL = {
   "category": "설치후기",
   "posts": [
     {
+      "title": "고덕 지식산업센터에 컴퓨터 설치 다녀왔어요, 칸막이 자리마다 켜 보고 마무리",
+      "date": "2026.12.04",
+      "link": "https://blog.naver.com/mapssi8274/224503713316",
+      "image": "images/blog/224503713316.jpg"
+    },
+    {
       "title": "평택 컴퓨터 임대 복합기 렌탈 설치하고 왔습니다.",
       "date": "2026.12.03",
       "link": "https://blog.naver.com/mapssi8274/224502765785",
@@ -59,12 +65,6 @@ window.BLOG_INSTALL = {
       "date": "2026.11.02",
       "link": "https://blog.naver.com/mapssi8274/224462181387",
       "image": "images/blog/224462181387.jpg"
-    },
-    {
-      "title": "아산 복합기 렌탈 병원에 추천하는 리코 IM 3000",
-      "date": "2026.10.30",
-      "link": "https://blog.naver.com/mapssi8274/224458660284",
-      "image": "images/blog/224458660284.jpg"
     }
   ]
 };

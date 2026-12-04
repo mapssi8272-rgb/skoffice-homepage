@@ -6,6 +6,12 @@ window.BLOG_POSTS = {
   },
   "posts": [
     {
+      "title": "고덕 지식산업센터에 컴퓨터 설치 다녀왔어요, 칸막이 자리마다 켜 보고 마무리",
+      "date": "2026.12.04",
+      "link": "https://blog.naver.com/mapssi8274/224503713316",
+      "image": "images/blog/224503713316.jpg"
+    },
+    {
       "title": "평택 컴퓨터 임대 복합기 렌탈 설치하고 왔습니다.",
       "date": "2026.12.03",
       "link": "https://blog.naver.com/mapssi8274/224502765785",
@@ -34,12 +40,6 @@ window.BLOG_POSTS = {
       "date": "2026.11.12",
       "link": "https://blog.naver.com/mapssi8274/224474305487",
       "image": "images/blog/224474305487.jpg"
-    },
-    {
-      "title": "천안 복합기 임대 설치하고 노트북까지 세팅 아싸렌탈",
-      "date": "2026.11.11",
-      "link": "https://blog.naver.com/mapssi8274/224473264478",
-      "image": "images/blog/224473264478.jpg"
     }
   ]
 };
