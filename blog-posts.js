@@ -6,6 +6,12 @@ window.BLOG_POSTS = {
   },
   "posts": [
     {
+      "title": "아산 복합기 컴퓨터 임대 설치, 요양병원 사무실에 A3 컬러 복합기 놓고 왔어요",
+      "date": "2026.12.08",
+      "link": "https://blog.naver.com/mapssi8274/224508469333",
+      "image": "images/blog/224508469333.jpg"
+    },
+    {
       "title": "고덕 지식산업센터에 컴퓨터 설치 다녀왔어요, 칸막이 자리마다 켜 보고 마무리",
       "date": "2026.12.04",
       "link": "https://blog.naver.com/mapssi8274/224503713316",
@@ -34,12 +40,6 @@ window.BLOG_POSTS = {
       "date": "2026.11.13",
       "link": "https://blog.naver.com/mapssi8274/224475809495",
       "image": "images/blog/224475809495.jpg"
-    },
-    {
-      "title": "진천 복합기 렌탈 교회와 사무실에 꼭 필요한 선택 아싸렌탈",
-      "date": "2026.11.12",
-      "link": "https://blog.naver.com/mapssi8274/224474305487",
-      "image": "images/blog/224474305487.jpg"
     }
   ]
 };
