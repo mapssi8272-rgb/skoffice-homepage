@@ -7,6 +7,12 @@ window.BLOG_INSTALL = {
   "category": "설치후기",
   "posts": [
     {
+      "title": "천안 풍세 컴퓨터 렌탈 설치, 산업단지 사무실 책상마다 켜 보고 왔어요",
+      "date": "2026.12.10",
+      "link": "https://blog.naver.com/mapssi8274/224511362447",
+      "image": "images/blog/224511362447.jpg"
+    },
+    {
       "title": "아산 복합기 컴퓨터 임대 설치, 요양병원 사무실에 A3 컬러 복합기 놓고 왔어요",
       "date": "2026.12.08",
       "link": "https://blog.naver.com/mapssi8274/224508469333",
@@ -59,12 +65,6 @@ window.BLOG_INSTALL = {
       "date": "2026.11.10",
       "link": "https://blog.naver.com/mapssi8274/224471870023",
       "image": "images/blog/224471870023.jpg"
-    },
-    {
-      "title": "아산 복합기 임대 설치, 물류 작업장 사무실에 새 복합기 놓고 왔어요",
-      "date": "2026.11.03",
-      "link": "https://blog.naver.com/mapssi8274/224463448172",
-      "image": "images/blog/224463448172.jpg"
     }
   ]
 };
