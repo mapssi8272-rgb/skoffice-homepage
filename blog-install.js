@@ -7,6 +7,12 @@ window.BLOG_INSTALL = {
   "category": "설치후기",
   "posts": [
     {
+      "title": "아산 둔포 노트북 모니터 설치하고 왔어요, 무선 키보드 마우스까지 맞췄습니다",
+      "date": "2026.12.14",
+      "link": "https://blog.naver.com/mapssi8274/224515409955",
+      "image": "images/blog/224515409955.jpg"
+    },
+    {
       "title": "천안 풍세 컴퓨터 렌탈 설치, 산업단지 사무실 책상마다 켜 보고 왔어요",
       "date": "2026.12.10",
       "link": "https://blog.naver.com/mapssi8274/224511362447",
@@ -59,12 +65,6 @@ window.BLOG_INSTALL = {
       "date": "2026.11.11",
       "link": "https://blog.naver.com/mapssi8274/224473264478",
       "image": "images/blog/224473264478.jpg"
-    },
-    {
-      "title": "평택 컴퓨터 렌탈 전문 서경오피스",
-      "date": "2026.11.10",
-      "link": "https://blog.naver.com/mapssi8274/224471870023",
-      "image": "images/blog/224471870023.jpg"
     }
   ]
 };

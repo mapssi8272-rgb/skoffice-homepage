@@ -6,6 +6,12 @@ window.BLOG_POSTS = {
   },
   "posts": [
     {
+      "title": "아산 둔포 노트북 모니터 설치하고 왔어요, 무선 키보드 마우스까지 맞췄습니다",
+      "date": "2026.12.14",
+      "link": "https://blog.naver.com/mapssi8274/224515409955",
+      "image": "images/blog/224515409955.jpg"
+    },
+    {
       "title": "천안 풍세 컴퓨터 렌탈 설치, 산업단지 사무실 책상마다 켜 보고 왔어요",
       "date": "2026.12.10",
       "link": "https://blog.naver.com/mapssi8274/224511362447",
@@ -34,12 +40,6 @@ window.BLOG_POSTS = {
       "date": "2026.11.25",
       "link": "https://blog.naver.com/mapssi8274/224491192473",
       "image": "images/blog/224491192473.jpg"
-    },
-    {
-      "title": "안성 복합기 렌 탈 건 현장 업무에 맞춘 복합기 IMC3010",
-      "date": "2026.11.23",
-      "link": "https://blog.naver.com/mapssi8274/224487998576",
-      "image": "images/blog/224487998576.jpg"
     }
   ]
 };
