@@ -6,6 +6,12 @@ window.BLOG_POSTS = {
   },
   "posts": [
     {
+      "title": "당진 프린터 렌탈 | 당진 브라더 HL-L5200DW 설치",
+      "date": "2026.12.16",
+      "link": "https://blog.naver.com/mapssi8274/224518818834",
+      "image": "images/blog/224518818834.jpg"
+    },
+    {
       "title": "아산 둔포 노트북 모니터 설치하고 왔어요, 무선 키보드 마우스까지 맞췄습니다",
       "date": "2026.12.14",
       "link": "https://blog.naver.com/mapssi8274/224515409955",
@@ -34,12 +40,6 @@ window.BLOG_POSTS = {
       "date": "2026.12.03",
       "link": "https://blog.naver.com/mapssi8274/224502765785",
       "image": "images/blog/224502765785.jpg"
-    },
-    {
-      "title": "천안 풍세 컴퓨터 설치하고 왔어요, 부품 조립부터 사무실 자리 세팅까지",
-      "date": "2026.11.25",
-      "link": "https://blog.naver.com/mapssi8274/224491192473",
-      "image": "images/blog/224491192473.jpg"
     }
   ]
 };
